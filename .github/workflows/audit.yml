@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,6 +36,9 @@ jobs:
       - name: Export report artifacts
         shell: pwsh
         run: ./Export-FleetReport.ps1 -Excel
+      - name: Exercise 2000 synthetic devices over two audit waves
+        shell: pwsh
+        run: ./Invoke-FleetScale.ps1 -Devices 2000 -Excel
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-audit
@@ -43,6 +46,7 @@ jobs:
             artifacts/audit.json
             artifacts/history.json
             artifacts/reports/*
+            artifacts/scale/*
   collector:
     strategy:
       matrix:
