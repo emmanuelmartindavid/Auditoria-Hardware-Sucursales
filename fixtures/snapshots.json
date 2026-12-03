@@ -1,0 +1,53 @@
+[
+  {
+    "device": "DEMO-0001",
+    "collectionStatus": "Collected",
+    "ramBytes": 8589934592,
+    "systemDisk": {
+      "mediaType": "SSD",
+      "sizeBytes": 128000000000
+    }
+  },
+  {
+    "device": "DEMO-0002",
+    "collectionStatus": "Collected",
+    "ramBytes": 4294967296,
+    "systemDisk": {
+      "mediaType": "SSD",
+      "sizeBytes": 256000000000
+    }
+  },
+  {
+    "device": "DEMO-0003",
+    "collectionStatus": "Collected",
+    "ramBytes": 8589934592,
+    "systemDisk": {
+      "mediaType": "HDD",
+      "sizeBytes": 500000000000
+    }
+  },
+  {
+    "device": "DEMO-0004",
+    "collectionStatus": "Collected",
+    "ramBytes": 8589934592,
+    "systemDisk": {
+      "mediaType": "Unknown",
+      "sizeBytes": null
+    }
+  },
+  {
+    "device": "DEMO-0005",
+    "collectionStatus": "Offline",
+    "ramBytes": null,
+    "systemDisk": null
+  },
+  {
+    "device": "DEMO-0006",
+    "collectionStatus": "Collected",
+    "ramBytes": 8589934592,
+    "systemDisk": {
+      "mediaType": "SSD",
+      "sizeBytes": 127999999999
+    }
+  }
+]
