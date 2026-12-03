@@ -28,3 +28,13 @@ Install-Module ImportExcel -RequiredVersion 7.8.10 -Scope CurrentUser
 ```
 
 The reporting step exports device-level and summary CSV, summary JSON and optional Excel workbook with Devices and Summary sheets. Compliance percentage is computed over determinate verdicts (Compliant and NonCompliant), while evidence coverage uses all audited devices. No determinate verdicts yields a null compliance percentage. Hardware details are explicitly last known evidence, not live readings. Regression and improvement counts compare consecutive known verdicts only. Formula-like text is escaped before spreadsheet export. CI tests the CSV and XLSX round-trip. The module performs no remote collection; the existing runner processes the selected fixture as a batch. Excel is an optional external dependency; CSV/JSON require PowerShell only.
+
+## Optional local Windows evidence collection
+
+```powershell
+./Get-LocalHardware.ps1 -ConfirmLocalCollection
+```
+
+This separate, opt-in adapter reads only local RAM and system disk evidence using CIM and Storage cmdlets on Windows with PowerShell 7. It does not accept remote host names or credentials, does not change system configuration, and does not persist the evidence. It outputs no serial numbers, computer names or network addresses. Unavailable or ambiguous evidence remains null or Unknown; an unrelated SSD never establishes system disk compliance. Permissions and storage provider support vary between Windows machines.
+
+The adapter's real local output is intentionally separate from the synthetic audit and reporting pipeline. CI checks its behavior with mocked Windows cmdlets, not actual endpoint inventory. Do not publish local evidence or production inventories.
