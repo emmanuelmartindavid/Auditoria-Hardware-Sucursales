@@ -17,3 +17,14 @@ PowerShell 7, no extra modules required.
 ```
 
 The default fixture contains six synthetic devices. The runner produces a JSON audit, status counts and a chronological local history. It rejects malformed evidence and duplicate identifiers before writing. Each observation records the policy thresholds, last compliant timestamp and last complete hardware evidence. Offline or incomplete observations preserve prior evidence; only comparable complete snapshots are checked for hardware changes. An exclusive writer lock and atomic per-file replacement protect history from overlapping writes. History is authoritative, and the separate latest-report file is a derived output; the two are not a single transaction. Use a dedicated history file per independent scenario. This local history is not tamper-proof. Only synthetic DEMO device identifiers are accepted. No remote collection, credentials or network operations are performed by the new implementation. See [roadmap](docs/roadmap.md) for the next phases.
+
+## Reporting
+
+```powershell
+./Export-FleetReport.ps1
+# Optional real XLSX output (pinned dependency):
+Install-Module ImportExcel -RequiredVersion 7.8.10 -Scope CurrentUser
+./Export-FleetReport.ps1 -Excel
+```
+
+The reporting step exports device-level and summary CSV, summary JSON and optional Excel workbook with Devices and Summary sheets. Compliance percentage is computed over determinate verdicts (Compliant and NonCompliant), while evidence coverage uses all audited devices. No determinate verdicts yields a null compliance percentage. Hardware details are explicitly last known evidence, not live readings. Regression and improvement counts compare consecutive known verdicts only. Formula-like text is escaped before spreadsheet export. CI tests the CSV and XLSX round-trip. The module performs no remote collection; the existing runner processes the selected fixture as a batch. Excel is an optional external dependency; CSV/JSON require PowerShell only.
