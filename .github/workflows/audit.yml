@@ -43,3 +43,25 @@ jobs:
             artifacts/audit.json
             artifacts/history.json
             artifacts/reports/*
+  collector:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify PowerShell syntax
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path src,tests -Recurse -Include *.ps1,*.psm1 | ForEach-Object {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) { throw ($errors -join '; ') }
+          }
+      - name: Verify local collector using synthetic mocks
+        shell: pwsh
+        run: ./tests/Test-LocalCollector.ps1
