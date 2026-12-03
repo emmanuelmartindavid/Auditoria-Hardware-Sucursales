@@ -99,10 +99,10 @@ function Get-FleetHistoryEntry {
     $hardwareChanged = $null
     if ($null -ne $Previous) {
         if ($Previous.device -cne $Snapshot.device) { throw 'History device mismatch' }
-        if ([datetimeoffset]::Parse($Previous.observedAt) -ge $ObservedAt) { throw 'Observation must be newer than previous history' }
-        $lastCompliantAt = $Previous.lastCompliantAt
+        if (([datetimeoffset] $Previous.observedAt) -ge $ObservedAt) { throw 'Observation must be newer than previous history' }
+        $lastCompliantAt = if ($null -ne $Previous.lastCompliantAt) { ([datetimeoffset] $Previous.lastCompliantAt).ToUniversalTime().ToString('o') } else { $null }
         $lastEvidence = $Previous.lastEvidence
-        $lastEvidenceAt = $Previous.lastEvidenceAt
+        $lastEvidenceAt = if ($null -ne $Previous.lastEvidenceAt) { ([datetimeoffset] $Previous.lastEvidenceAt).ToUniversalTime().ToString('o') } else { $null }
         $previousStatus = $Previous.status
     }
     # Compare complete evidence only: missing data is not a hardware change.
