@@ -18,10 +18,15 @@ jobs:
       - name: Test compliance
         shell: pwsh
         run: ./tests/Test-FleetAudit.ps1
+      - name: Test history and validation
+        shell: pwsh
+        run: ./tests/Test-History.ps1
       - name: Generate synthetic report
         shell: pwsh
         run: ./Invoke-FleetAudit.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-audit
-          path: artifacts/audit.json
+          path: |
+            artifacts/audit.json
+            artifacts/history.json
