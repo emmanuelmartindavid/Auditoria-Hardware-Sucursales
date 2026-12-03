@@ -24,9 +24,22 @@ jobs:
       - name: Generate synthetic report
         shell: pwsh
         run: ./Invoke-FleetAudit.ps1
+      - name: Test CSV and summary reports
+        shell: pwsh
+        run: ./tests/Test-Reports.ps1
+      - name: Install pinned Excel export module
+        shell: pwsh
+        run: Install-Module ImportExcel -RequiredVersion 7.8.10 -Scope CurrentUser -Force -Repository PSGallery
+      - name: Test Excel workbook round-trip
+        shell: pwsh
+        run: ./tests/Test-Reports.ps1 -Excel
+      - name: Export report artifacts
+        shell: pwsh
+        run: ./Export-FleetReport.ps1 -Excel
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-audit
           path: |
             artifacts/audit.json
             artifacts/history.json
+            artifacts/reports/*
