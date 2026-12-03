@@ -20,7 +20,7 @@ function Get-LocalHardwareEvidence {
         if ($letter -notmatch '^[A-Za-z]$') { throw 'Unknown system volume' }
         $partition = @(Get-Partition -DriveLetter $letter -ErrorAction Stop)
         if ($partition.Count -ne 1) { throw 'Ambiguous system partition' }
-        $systemDisk = @($partition | Get-Disk -ErrorAction Stop)
+        $systemDisk = @(Get-Disk -Number $partition[0].DiskNumber -ErrorAction Stop)
         if ($systemDisk.Count -ne 1) { throw 'Ambiguous system disk' }
         # Match a stable unique ID, never assume disk number equals physical device ID.
         $unique = [string]$systemDisk[0].UniqueId
