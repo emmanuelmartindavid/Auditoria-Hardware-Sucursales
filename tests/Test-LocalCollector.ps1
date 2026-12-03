@@ -15,8 +15,9 @@ if (-not $IsWindows) {
         }
         function script:Get-Partition { param($DriveLetter, $ErrorAction) [pscustomobject]@{DiskNumber=1} }
         function script:Get-Disk {
-            param([Parameter(ValueFromPipeline)]$InputObject, $ErrorAction)
-            process { [pscustomobject]@{UniqueId='synthetic-id'; Size=128000000000L} }
+            param($Number, $ErrorAction)
+            if ($Number -ne 1) { throw 'Incorrect disk number' }
+            [pscustomobject]@{UniqueId='synthetic-id'; Size=128000000000L}
         }
         function script:Get-PhysicalDisk {
             param($ErrorAction)
@@ -26,7 +27,7 @@ if (-not $IsWindows) {
     }
     $result = Get-LocalHardwareEvidence
     if ($result.ramBytes -ne 8GB -or $result.systemDisk.mediaType -ne 'SSD' -or $result.systemDisk.sizeBytes -ne 128000000000L) {
-        throw 'Synthetic local collector mapping failed'
+        throw ('Synthetic local collector mapping failed: ' + ($result | ConvertTo-Json -Depth 5 -Compress))
     }
     & $module {
         function script:Get-PhysicalDisk {
