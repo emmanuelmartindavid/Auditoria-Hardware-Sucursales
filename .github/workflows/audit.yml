@@ -21,6 +21,9 @@ jobs:
       - name: Test history and validation
         shell: pwsh
         run: ./tests/Test-History.ps1
+      - name: Test Windows evidence normalization
+        shell: pwsh
+        run: ./tests/Test-WindowsEvidence.ps1
       - name: Generate synthetic report
         shell: pwsh
         run: ./Invoke-FleetAudit.ps1
@@ -43,3 +46,13 @@ jobs:
             artifacts/audit.json
             artifacts/history.json
             artifacts/reports/*
+  windows-local:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify local Windows evidence collection
+        shell: pwsh
+        run: ./tests/Test-WindowsEvidence.ps1
